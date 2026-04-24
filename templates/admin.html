@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — StudentVote{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Live election results and student voting status</p>
+
+    <!-- ── Summary stat boxes ── -->
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="stat-num">{{ total_students }}</div>
+            <div class="stat-label">Registered Students</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">{{ total_votes }}</div>
+            <div class="stat-label">Votes Cast</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">{{ total_students - total_votes }}</div>
+            <div class="stat-label">Not Yet Voted</div>
+        </div>
+    </div>
+
+    <!-- ── Party vote counts ── -->
+    <h2>Votes Per Party</h2>
+    <table style="margin-bottom:28px;">
+        <thead>
+            <tr>
+                <th>Party</th>
+                <th>Votes</th>
+                <th style="min-width:200px;">Share</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set parties = [('A', '🔵'), ('B', '🔴'), ('C', '🟢')] %}
+            {% for party_name, emoji in parties %}
+            {% set count = vote_counts.get(party_name, 0) %}
+            {% set pct = ((count / total_votes * 100) | round(1)) if total_votes > 0 else 0 %}
+            <tr>
+                <td><strong>{{ emoji }} Party {{ party_name }}</strong></td>
+                <td><strong>{{ count }}</strong></td>
+                <td>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="bar-wrap" style="flex:1;">
+                            <div class="bar-fill" style="width:{{ pct }}%;"></div>
+                        </div>
+                        <span style="font-size:0.8rem;color:#666;white-space:nowrap;">{{ pct }}%</span>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- ── Student list ── -->
+    <h2>Student List</h2>
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Voted?</th>
+                <th>Voted For</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ s.username }}</td>
+                <td>
+                    {% if s.has_voted %}
+                        <span class="badge badge-yes">Yes</span>
+                    {% else %}
+                        <span class="badge badge-no">No</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if s.party_name %}
+                        {{ s.party_name }}
+                    {% else %}
+                        <span style="color:#aaa;">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-small">No students registered yet.</p>
+    {% endif %}
+
+    <hr>
+    <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-small">Logout</a>
+
+</div>
+{% endblock %}

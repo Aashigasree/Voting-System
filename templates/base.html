@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Voting System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ── Header / Nav ── -->
+<header>
+    <a class="brand" href="/">🗳 StudentVote</a>
+    <nav>
+        {% if session.get('is_admin') %}
+            <a href="{{ url_for('admin') }}">Dashboard</a>
+            <a href="{{ url_for('admin_logout') }}">Admin Logout</a>
+        {% elif session.get('student_id') %}
+            <span style="color:#8ba7c0;font-size:0.875rem;">{{ session.get('username') }}</span>
+            <a href="{{ url_for('vote') }}">Vote</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('admin_login') }}">Admin</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- ── Flash messages ── -->
+<div style="max-width:820px;margin:16px auto;padding:0 16px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<!-- ── Page content ── -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+    Student Online Voting System &copy; 2024 — College Mini Project
+</footer>
+
+<!-- Party button selection highlight -->
+<script>
+    // Makes clicking a party card highlight it
+    document.querySelectorAll('.party-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.party-btn').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            this.querySelector('input[type="radio"]').checked = true;
+        });
+    });
+</script>
+
+</body>
+</html>

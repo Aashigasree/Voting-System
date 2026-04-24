@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Vote — StudentVote{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <h1>Cast Your Vote</h1>
+    <p class="subtitle">Hello, <strong>{{ student.username }}</strong>. Choose one party below.</p>
+
+    {% if already_voted %}
+    <!-- ── Already voted ── -->
+    <div class="alert alert-error">
+        <strong>You have already voted!</strong><br>
+        Each student is allowed only one vote. Thank you for participating.
+    </div>
+    <a href="{{ url_for('logout') }}" class="btn btn-primary">Logout</a>
+
+    {% else %}
+    <!-- ── Voting form ── -->
+    <form method="POST" action="{{ url_for('vote') }}" id="vote-form">
+
+        <p class="text-small" style="margin-bottom:8px;">Select your party:</p>
+
+        <div class="party-options">
+
+            <!-- Party A -->
+            <label class="party-btn" id="btn-A">
+                <input type="radio" name="party" value="A" required>
+                <span class="party-emoji">🔵</span>
+                <strong>Party A</strong>
+                <span class="party-label">Candidate A</span>
+            </label>
+
+            <!-- Party B -->
+            <label class="party-btn" id="btn-B">
+                <input type="radio" name="party" value="B">
+                <span class="party-emoji">🔴</span>
+                <strong>Party B</strong>
+                <span class="party-label">Candidate B</span>
+            </label>
+
+            <!-- Party C -->
+            <label class="party-btn" id="btn-C">
+                <input type="radio" name="party" value="C">
+                <span class="party-emoji">🟢</span>
+                <strong>Party C</strong>
+                <span class="party-label">Candidate C</span>
+            </label>
+
+        </div>
+
+        <p class="text-small" style="margin-bottom:16px;">
+            ⚠ Your vote is final and cannot be changed.
+        </p>
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+            onclick="return confirm('Submit your vote? This action cannot be undone.');"
+        >
+            Submit Vote
+        </button>
+
+    </form>
+    {% endif %}
+
+</div>
+{% endblock %}

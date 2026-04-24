@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Vote Confirmed — StudentVote{% endblock %}
+
+{% block content %}
+<div class="card text-center">
+
+    <!-- Success checkmark -->
+    <div style="
+        width:64px; height:64px;
+        border-radius:50%;
+        background:#edf7f2;
+        border:2px solid #1e6b45;
+        display:flex; align-items:center; justify-content:center;
+        margin:0 auto 20px;
+        font-size:1.8rem;
+        color:#1e6b45;
+    ">✓</div>
+
+    <h1 style="color:#1e6b45;">Vote Confirmed!</h1>
+    <p class="subtitle">Your vote has been recorded successfully</p>
+
+    <div style="
+        background:#f8f6f2; border:1px solid #ccc8be;
+        border-radius:5px; padding:16px; margin:20px 0;
+    ">
+        <p class="text-small mb-0">You voted for</p>
+        <p style="font-size:1.6rem; font-weight:bold; color:#1b3a5c; margin-top:4px;">
+            Party {{ party }}
+        </p>
+    </div>
+
+    <p class="text-small" style="margin-bottom:20px;">
+        Thank you, <strong>{{ username }}</strong>. Your participation matters!
+    </p>
+
+    <a href="{{ url_for('logout') }}" class="btn btn-primary">Logout</a>
+
+</div>
+{% endblock %}

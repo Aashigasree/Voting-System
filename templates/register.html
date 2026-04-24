@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Register — StudentVote{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Register as a student voter</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            required
+            autocomplete="off"
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="At least 6 characters"
+            required
+        >
+
+        <label for="confirm_password">Confirm Password</label>
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Re-enter your password"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+
+    <hr>
+    <p class="text-center text-small">
+        Already have an account?
+        <a href="{{ url_for('login') }}" style="color:#1b3a5c;font-weight:bold;">Login here</a>
+    </p>
+
+</div>
+{% endblock %}

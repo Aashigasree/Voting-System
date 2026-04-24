@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — StudentVote{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <h1>Admin Login</h1>
+    <p class="subtitle">Access the admin dashboard</p>
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+
+        <label for="username">Admin Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter admin username"
+            required
+            autocomplete="off"
+        >
+
+        <label for="password">Admin Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter admin password"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary">Login as Admin</button>
+    </form>
+
+    <hr>
+    <p class="text-center text-small">
+        <a href="{{ url_for('login') }}" style="color:#1b3a5c;">← Student Login</a>
+    </p>
+
+</div>
+{% endblock %}
